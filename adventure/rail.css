@@ -1,0 +1,68 @@
+#rail{height:100dvh;overflow:auto;background:#35210f}
+#platform,#car{position:relative;min-height:100%;isolation:isolate}
+#platform{background-size:cover;background-position:64% center;padding:85px 0 86px 5vw;display:flex;align-items:center}
+#platform:before{content:'';position:absolute;inset:0;z-index:-1;background-image:url(art/platform.jpg);background-repeat:no-repeat;background-position:inherit;background-size:inherit}
+#platform:before,#scenery{filter:saturate(.75) contrast(.96) brightness(1.07)}
+#rail [hidden],#resumeTrain[hidden]{display:none}
+#rail header{z-index:3}
+#boardTrain{position:absolute;top:29%;right:3%;width:15%;height:52%;background:transparent;border:none;box-shadow:none}
+#boardTrain:hover{box-shadow:inset 0 0 40px #ffd15c90}
+#board{
+ width:min(44vw,620px);padding:clamp(14px,2vw,34px);
+ background:linear-gradient(125deg,#234031,#0d241e 80%);color:#fff3d1;
+ text-align:center;border:3px double #baa372;border-radius:26px 26px 14px 14px;
+ box-shadow:0 12px 30px #14211dc9
+}
+#rail{font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;--station-type:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+#board h2{margin:0 0 .2em;font:800 clamp(22px,2.35vw,38px)/1.15 var(--station-type);letter-spacing:-.045em;text-transform:uppercase;text-shadow:2px 2px #0b201a}
+#departures time,#pass small,#board small,#counter{font-family:var(--station-type);font-variant-numeric:tabular-nums}
+#departures span{line-height:1.2;letter-spacing:-.025em}
+#board small{padding:0;color:#ffda8f}
+#departures{margin:14px 0}
+#departures button{display:flex;gap:1em;align-items:center;width:100%;background:none;border:none;border-top:1px solid #a98953;border-radius:0;padding:.5em .7em;font-size:clamp(16px,1.7vw,26px);text-align:left;box-shadow:none}
+#departures time{color:#ffcb70}
+#departures button:last-child,#departures button:is(:hover,:focus-visible){color:#173625;background:#f4ead0}
+#departures button:last-child time,#departures button:is(:hover,:focus-visible) time{color:inherit}
+#departures .visited:before{content:none}
+#departures .visited:after{content:'✓';margin-left:auto}
+#car{display:grid;grid-template-columns:54% 46%;align-items:center;background:#20352f;overflow:hidden;padding:70px 0 106px}
+#scenery{position:absolute;inset:0 0 0 -2%;width:61%;background-image:url(art/journey.jpg);background-size:206% 206%;z-index:-1}
+#scenery.city{background-position:right top}
+#scenery.shops{background-position:left bottom}
+#scenery.bridge{background-position:right bottom}
+#scenery.harbor{background:url(art/harbor.jpg) center/cover}
+#allStops{position:absolute;left:16px;top:16px;z-index:1}
+#pass{grid-column:2;position:relative;margin:0 5% 0 -6%;padding:clamp(19px,2.5vw,50px);border:5px double #c99754;outline:none;border-radius:18px;box-shadow:0 8px 26px #230c05a8}
+#pass:after{content:'⚙';color:#ab472e;position:absolute;right:18px;top:12px;border:3px double;border-radius:50%;font-size:26px;line-height:35px;width:35px;text-align:center;transform:rotate(-14deg)}
+#pass h2{font-size:clamp(26px,2.7vw,48px)}
+#pass hr{border:none;border-top:1px dashed #b38a50}
+#pass strong{display:block;margin:.35em 0;font-size:1.1em}
+#pass .primary{margin-top:14px}
+#pass .link{margin:4px 0 0;padding:3px 0}
+#rail nav{position:absolute;bottom:12px;left:2%;right:2%;display:flex;align-items:center;padding:6px 12px;background:#122f26;border:2px solid #dea958;border-radius:34px}
+#rail nav button{font-size:19px}
+#rail nav button:disabled{opacity:.5;cursor:default}
+#line{flex:1;display:flex;position:relative;justify-content:space-around}
+#line:before{content:'';height:2px;background:#d2aa62;position:absolute;left:10%;right:10%;top:15px}
+#line button{position:relative;background:none;border:none;box-shadow:none;color:#ffeac0;padding:6px;flex:1}
+#line button:before{content:'';display:block;margin:2px auto 4px;width:12px;height:12px;background:#7d401b;border:2px solid #eac374;border-radius:50%}
+#line button[aria-current=step]:before{background:#fff8cc;box-shadow:0 0 13px 3px #ffb515}
+#counter{position:absolute;right:80px;top:16px;background:#143b2e;color:#fff3d1;padding:9px 16px;border-radius:12px}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+ #platform{background-size:auto 48%;background-position:85% top;background-repeat:no-repeat;padding:32dvh 6% 85px;display:block}
+ #board{width:100%;max-width:580px;margin:auto}
+ #boardTrain{top:10%;height:20%;width:24%}
+ #car{display:block;padding:32dvh 12px 12px;overflow:visible}
+ #scenery{width:100%;height:40dvh;left:0}
+ #pass{max-width:600px;margin:auto}
+ #pass p{font-size:15px}
+ #pass strong{font-size:16px}
+ #rail nav{position:sticky;bottom:5px;margin:10px auto 0;padding:4px;left:0;right:0}
+ #rail nav button{font-size:14px;padding:4px;min-width:34px}
+ #rail header button,#allStops,#counter{font-size:14px;padding:9px}
+ #hall footer{flex-wrap:wrap}
+}
+@media(max-height:530px) and (min-width:761px){
+ #rail #scenery{height:100%}
+ #platform{background-position:60% center}
+}

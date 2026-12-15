@@ -1,0 +1,91 @@
+#hall{height:100dvh;position:relative;background:#182f24;overflow:hidden}
+#floor{position:absolute;inset:0;isolation:isolate;background-size:100% 100%}
+#floor:after{content:'';position:absolute;inset:0;z-index:-1;background:url(art/voxel-factory.jpg) center no-repeat;background-size:inherit}
+#floor:after,.instrument:before{filter:saturate(.74) contrast(.97);pointer-events:none}
+#hall header{justify-content:start;align-items:center}
+#hall header strong{font-size:clamp(20px,2vw,34px);font-style:italic;color:var(--paper);background:var(--pine);padding:4px 19px;border-radius:24px;border:1px solid var(--gold)}
+#visitor{position:absolute;width:min(9vw,16vh);translate:-50% -97%;pointer-events:none;filter:drop-shadow(1px 4px 3px #321a)}
+#visitor:before{content:'';position:absolute;inset:88% 9% -4%;border:2px solid #fff1aa;border-radius:50%;background:#592d193b;box-shadow:0 0 7px #ffb324;z-index:-1}
+#visitor img{display:block;width:100%;scale:var(--face,1) 1}
+.station{position:absolute;width:37%;height:35%;border:0;background:none;box-shadow:none;display:flex;align-items:start;justify-content:center;padding:0}
+.control,.signal{left:5%}
+.sorter,.plans{right:5%}
+.control,.sorter{top:max(66px,10%);height:42%}
+.signal,.plans{top:54%;height:38%;align-items:end}
+.station b{display:block;padding:7px 20px;border-radius:19px;border:2px solid #754920;background:linear-gradient(#fffdf1,#ffe5b6);box-shadow:0 4px 12px #2f170b88;font-size:clamp(17px,1.65vw,30px);line-height:1.18}
+.station span,article button span{display:block;font:600 clamp(12px,1vw,18px)/1.45 system-ui;color:#674320;margin-top:3px}
+.station b{background:#fcf9f1;border-color:#ffffff99;border-radius:12px}
+.station.inspecting b,.station:focus-visible b{border-color:#c3944e;box-shadow:0 0 0 2px #fff3b7}
+#operate{background:var(--pine);color:var(--paper);border-color:var(--gold)}
+#floor:before{content:'';position:absolute;left:19%;top:58%;width:8%;height:3%;border:2px solid #fff6ba;border-radius:100%;pointer-events:none;animation:beam 2.6s infinite}
+@keyframes beam{from{transform:translate(-50%,0) scale(.25)}to{transform:translate(-50%,-190%) scale(1.6);opacity:0}}
+.strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:20px}
+.strip span{border:1px solid #967043;padding:5px 9px;border-radius:9px;font:600 14px system-ui}
+.strip .lit,.diagram button[aria-pressed=true]{background:var(--pine);color:white}
+.diagram{background:#163863;color:#fff;padding:16px;border-radius:12px;margin:20px 0}
+.diagram button{color:var(--pine);font:600 14px system-ui}
+.diagram button[aria-pressed=true]{border:2px solid #ffcd68}
+#hall[hidden]{display:none}
+@media(min-aspect-ratio:2/1){#floor{width:195dvh;margin:auto}}
+@media(max-aspect-ratio:6/5){
+ #hall{overflow:auto;display:flex;flex-direction:column;justify-content:center;min-height:540px}
+ #hall header,#hall footer{position:static;justify-content:center;flex-wrap:wrap;padding:10px}
+ #hall header{order:-1;padding-right:64px;min-height:70px}
+ #hall header strong{font-size:17px;padding:6px 12px}
+ #floor{position:relative;width:100%;height:clamp(335px,65dvh,95vw);flex:none;background-size:111% 100%}
+ .station{width:48%;height:42%}
+ .control,.signal{left:1%}
+ .sorter,.plans{right:1%}
+ .station b{padding:7px 5px;font-size:clamp(15px,3vw,20px)}
+ .control,.sorter{top:2%}
+ .signal,.plans{top:auto;bottom:2%;align-items:end}
+ #visitor{width:12%}
+ #floor:before{left:15%}
+ #operate{width:100%}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ #hall header,#hall footer{font-size:13px;top:5px}
+ #hall footer{bottom:4px;top:auto}
+ .station b{padding:3px 8px;font-size:15px}
+ .station span{margin:0;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#floor:before{animation:none}}
+.instrument{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding:0 18px 18px;background:#eed5b7}
+.instrument:before{content:"";width:calc(100% + 36px);aspect-ratio:1.9;flex:auto;background:url(art/voxel-factory.jpg) var(--crop) no-repeat;background-size:200% 192%}
+.instrument .drawing{flex:none;position:relative}
+.view-control{--crop:left top}
+.view-sorter{--crop:right top}
+.view-signal{--crop:left bottom}
+.view-plans{--crop:right bottom}
+.drawing{width:100%;border:1px solid #baab84;box-shadow:0 0 0 5px #222d28cc,0 7px 14px #10171470;border-radius:13px;color:#fff3d8;text-align:center;font:600 15px system-ui;background-color:#183734;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:18px 18px}
+.drawing text{text-anchor:middle;fill:#fff9e9}
+.drawing>text{fill:#ebd5aa;letter-spacing:1px}
+.drawing rect,.drawing circle,.drawing path{fill:#294745;stroke:#94b4aa;stroke-width:1.5}
+.drawing path{fill:none;stroke-dasharray:5 4;animation:route 1s linear 2}
+.drawing .live rect{fill:#366357;stroke:#c0dfcc}
+.drawing .warn rect,.drawing path.warn{stroke:#edbd8d;stroke-width:3}
+.drawing .warn rect{fill:#774e37}
+.drawing .packet{fill:#ffdc96;animation:delivery 1.4s ease-in-out forwards;offset-distance:100%}
+.parcel{animation:sort .52s ease-out backwards}
+@keyframes delivery{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes sort{from{opacity:0;transform:translateX(-50px)}}
+@keyframes route{to{stroke-dashoffset:-36}}
+.view-plans .drawing{padding:12px}
+.circuit{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.circuit button{position:relative;color:#fff9ed;background:#264744;border:1px solid #89aaa0;padding:6px 2px;font-size:14px;box-shadow:none}
+.circuit em{display:block;font:12px monospace;margin-bottom:3px}
+.circuit button:last-child{grid-area:2/1}
+.circuit button:after{position:absolute;color:#eed9ad;font-size:20px;pointer-events:none}
+.circuit button:first-child:after{content:"→";left:calc(100% + 4px);top:25%}
+.circuit button:nth-child(2):after{content:"↓";top:100%;left:45%}
+.circuit button:nth-child(3):after{content:"←";right:calc(100% + 4px);top:25%}
+.circuit [aria-pressed=true]{background:#ead9b6;color:#153d2c}
+.sheets [aria-pressed=true],.demo article>button:first-of-type{background:#244b40;color:white}
+.demo article button{background:#f1ebdc;border-color:#bcaf95;box-shadow:none}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .demo #page{display:block}
+ .instrument{padding:0 14px 14px}
+ .instrument:before{width:calc(100% + 28px);max-width:440px}
+ .drawing{max-width:380px}
+ .demo article{padding:20px}
+}
