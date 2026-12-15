@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joanna’s Town · Joanna Yeh</title>
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="factory.css?v=7">
+<link rel="stylesheet" href="rail.css?v=5">
+<script defer src="chapters.js?v=2"></script>
+<link rel="stylesheet" href="observatory.css">
+<link rel="stylesheet" href="workshop.css?v=4">
+<script defer src="content.js?v=14"></script>
+<script defer src="exhibits.js?v=4"></script>
+<script defer src="observatory.js"></script>
+<script defer src="workshop.js?v=5"></script>
+<script defer src="game.js?v=10"></script>
+<script defer src="factory.js?v=5"></script>
+<script defer src="instruments.js?v=2"></script>
+<script defer src="rail.js"></script>
+</head>
+<body>
+<main>
+<section id="arrival">
+<div class="intro">
+<svg viewBox="0 0 240 42" width="200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 35h60L95 9l14 10L129 2l52 33h59M74 35l21-26-6 17 8-3 9 4M102 35l27-33-6 20 9-5 20 18M36 35V10l-9 14h5l-8 7h24l-8-7h5L36 10M200 35V15l-8 14h16l-8-14"/></svg>
+<h1>Joanna’s Town</h1>
+<strong>Joanna Yeh · Analytics &amp; Data Engineering</strong>
+<p>I build the systems behind the scenes.<br>Come see how they work.</p>
+<button class="primary" id="start">Start Adventure <span>→</span></button>
+<button class="link" data-open="recruit">Recruiter view</button>
+</div></section>
+<section id="island" hidden aria-label="Island exploration">
+<div id="viewport"><div id="world">
+<img class="land" src="art/island.jpg" alt="Seven destinations around a fountain on a wooded island">
+<div id="actor"><img src="art/cranberry.png" alt="Joanna"><span>Hi, I’m Joanna!<br>Let me show you around.</span></div>
+</div></div>
+<header><button id="return">‹ Joanna’s Town</button><button data-open="recruit">Recruiter view</button></header>
+<footer><button data-open="map">Map</button><button data-open="bag">Backpack</button>
+<nav class="shortcuts" aria-label="Portfolio shortcuts"><button data-open="station">Experience</button><button data-open="projects">Projects</button></nav>
+<button id="hint" aria-live="polite"></button></footer>
+</section>
+<section id="hall" hidden aria-label="Data Factory">
+<div id="floor">
+<div id="visitor"><img src="art/cranberry.png" alt="Joanna"></div>
+</div>
+<header><button id="exit">← Town</button><strong>Data Factory</strong></header>
+<footer><button id="operate" aria-live="polite">Choose a station</button>
+<button hidden id="resumeTrain">Return to train</button><button data-open="map">Map</button><button data-open="bag">Backpack</button></footer>
+</section>
+<section id="rail" hidden aria-label="Career Station">
+<div id="platform">
+ <header><button id="railExit">← Town</button><button data-open="recruit">Recruiter view</button></header>
+ <div id="board">
+  <h2>Career Station</h2><small>Choose a stop</small>
+  <div id="departures"></div>
+  <button class="primary" id="current">Explore current role →</button>
+ </div>
+ <button id="boardTrain" aria-label="Board train to current role"></button>
+ <footer><button data-open="map">Map</button><button data-open="bag">Backpack</button></footer>
+</div>
+<div id="car" hidden>
+ <button id="allStops">← All stops</button><span id="counter"></span>
+ <div id="scenery" role="img"></div>
+ <article id="pass" tabindex="-1" aria-live="polite"></article>
+ <nav aria-label="Career timeline"><button id="prior" aria-label="Previous stop">←</button>
+ <div id="line"></div><button id="next" aria-label="Next stop">→</button></nav>
+</div>
+</section>
+<button id="sound" aria-label="Sound" aria-pressed="false" title="Turn sound on">♫</button>
+</main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><div id="page"></div></dialog>
+<noscript>Please enable JavaScript to play or <a href="../">visit Joanna’s portfolio</a>.</noscript>
+</body></html>
